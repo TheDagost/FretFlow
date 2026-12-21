@@ -1,0 +1,8 @@
+{
+  "appId": "com.fretflow.chords",
+  "appName": "FretFlow",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
