@@ -1,7 +1,7 @@
 {
   "name": "fretflow-app",
   "version": "1.0.0",
-  "description": "Интерактивная карта аккордов для гитары",
+  "description": "Интерактивная карта аккордов для гитары (оффлайн)",
   "dependencies": {
     "@capacitor/core": "^6.1.2"
   },
