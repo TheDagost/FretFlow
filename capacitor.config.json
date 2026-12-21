@@ -1,6 +1,6 @@
 {
   "appId": "com.fretflow.chords",
-  "appName": "FretFlow",
+  "appName": "Аккорды",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
