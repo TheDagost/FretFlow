@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Offline Android APK
 
 on:
   push:
@@ -24,6 +24,20 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Подготовка оффлайн-зависимостей (Tailwind и Tone.js)
+        run: |
+          curl -fSL https://cdn.tailwindcss.com -o www/tailwind.js
+          curl -fSL https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js -o www/tone.js
+          node -e '
+            const fs = require("fs");
+            let html = fs.readFileSync("www/index.html", "utf8");
+            html = html.replace("https://cdn.tailwindcss.com", "./tailwind.js");
+            html = html.replace("https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js", "./tone.js");
+            html = html.replace(/<link[^>]*fonts\.googleapis\.com[^>]*>/g, "");
+            html = html.replace(/<link[^>]*fonts\.gstatic\.com[^>]*>/g, "");
+            fs.writeFileSync("www/index.html", html, "utf8");
+          '
+
       - name: Установка зависимостей и генерация Android-проекта
         run: |
           npm install
@@ -39,5 +53,5 @@ jobs:
       - name: Сохранение готового APK
         uses: actions/upload-artifact@v4
         with:
-          name: FretFlow-APK
+          name: FretFlow-Offline-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
