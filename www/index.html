@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" class="light">
+<html lang="ru" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,13 +18,13 @@
           },
           colors: {
             brand: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              200: '#a7f3d0',
-              400: '#34d399',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
             }
           }
         }
@@ -62,6 +62,28 @@
       background-color: rgba(71, 85, 105, 0.6);
     }
 
+    /* Custom dropdown scrollbar & open animation */
+    .dropdown-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .dropdown-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .dropdown-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    .dark .dropdown-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(71, 85, 105, 0.65);
+    }
+    @keyframes dropdownIn {
+      from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .dropdown-menu-anim {
+      animation: dropdownIn 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
     /* String pluck vibration animation */
     @keyframes stringVibrate {
       0%, 100% { transform: translateY(0); }
@@ -89,18 +111,18 @@
     /* Subtle glass background pattern */
     .studio-bg {
       background-image:
-        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.08) 0px, transparent 50%),
         radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.08) 0px, transparent 50%);
     }
     .dark .studio-bg {
       background-image:
-        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.12) 0px, transparent 45%),
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.12) 0px, transparent 45%),
         radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.10) 0px, transparent 45%);
     }
   </style>
 </head>
 
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen studio-bg transition-colors duration-300 selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen studio-bg transition-colors duration-300 selection:bg-blue-500/20 selection:text-blue-700 dark:selection:text-blue-300">
 
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -110,7 +132,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Brand Logo -->
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/25 text-white shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/25 text-white shrink-0">
           <!-- Guitar Pick / Fret SVG Icon -->
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2C7.5 2 4 5.5 4 9.5c0 4.8 4.8 9.7 7.1 11.8a1.3 1.3 0 0 0 1.8 0C15.2 19.2 20 14.3 20 9.5 20 5.5 16.5 2 12 2Z" />
@@ -139,7 +161,7 @@
       <div class="flex items-center gap-2">
         <!-- Sound Tone Selector -->
         <div class="relative hidden sm:block">
-          <select id="tone-select" aria-label="Тембр гитары" class="appearance-none pl-3 pr-8 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+          <select id="tone-select" aria-label="Тембр гитары" class="appearance-none pl-3 pr-8 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
             <option value="acoustic">Акустика</option>
             <option value="nylon">Классика (Нейлон)</option>
             <option value="electric">Чистая Электро</option>
@@ -182,6 +204,18 @@
           Определитель
         </button>
       </div>
+
+      <!-- Mobile Sound Tone Selector -->
+      <div class="relative sm:hidden shrink-0">
+        <select id="tone-select-mobile" aria-label="Тембр гитары" class="appearance-none max-w-[130px] truncate pl-2.5 pr-7 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
+          <option value="acoustic">Акустика</option>
+          <option value="nylon">Классика (Нейлон)</option>
+          <option value="electric">Чистая Электро</option>
+        </select>
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </div>
     </div>
   </header>
 
@@ -211,20 +245,20 @@
     </section>
 
     <!-- FINDER MODE: Instructions & Detected Chord Banner -->
-    <section id="finder-banner" class="hidden bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-sky-500/10 dark:from-emerald-500/15 dark:via-teal-500/15 dark:to-sky-500/15 rounded-2xl border border-emerald-500/25 p-5">
+    <section id="finder-banner" class="hidden bg-gradient-to-r from-blue-500/10 via-blue-400/10 to-sky-500/10 dark:from-blue-500/15 dark:via-blue-400/15 dark:to-sky-500/15 rounded-2xl border border-blue-500/25 p-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-2 mb-1">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500 text-white">Определитель</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500 text-white">Определитель</span>
             <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Кликайте по ладам на грифе ниже</span>
           </div>
           <div class="flex items-baseline gap-3 flex-wrap">
             <h2 id="finder-result-name" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Выберите ноты на грифе</h2>
-            <span id="finder-result-notes" class="text-sm font-mono font-semibold text-emerald-600 dark:text-emerald-400"></span>
+            <span id="finder-result-notes" class="text-sm font-mono font-semibold text-blue-600 dark:text-blue-400"></span>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button id="btn-finder-play" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-semibold text-sm shadow-md shadow-emerald-500/25 transition-all flex items-center gap-2">
+          <button id="btn-finder-play" class="px-4 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-600 active:scale-95 text-white font-semibold text-sm shadow-md shadow-blue-500/25 transition-all flex items-center gap-2">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             Сыграть
           </button>
@@ -247,7 +281,7 @@
               <h2 id="chord-title" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">C</h2>
               <span id="chord-subtitle" class="text-sm font-medium text-slate-500 dark:text-slate-400">До мажор</span>
             </div>
-            <p id="voicing-label" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">Открытая позиция</p>
+            <p id="voicing-label" class="text-xs font-semibold text-blue-600 dark:text-blue-400 mt-0.5">Открытая позиция</p>
           </div>
 
           <!-- Voicing Prev/Next -->
@@ -281,7 +315,7 @@
 
           <!-- Primary Action Buttons -->
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            <button id="btn-strum" class="col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 active:scale-[0.98] text-white font-semibold text-sm shadow-md shadow-emerald-500/25 transition-all flex items-center justify-center gap-1.5">
+            <button id="btn-strum" class="col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 active:scale-[0.98] text-white font-semibold text-sm shadow-md shadow-blue-500/25 transition-all flex items-center justify-center gap-1.5">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               Бой
             </button>
@@ -289,10 +323,35 @@
               <svg class="w-4 h-4 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
               Перебор
             </button>
-            <button id="btn-add-prog" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 hover:text-emerald-600 dark:hover:text-emerald-400 active:scale-[0.98] text-slate-700 dark:text-slate-200 font-semibold text-sm transition-all flex items-center justify-center gap-1.5 border border-transparent hover:border-emerald-500/30">
+            <button id="btn-add-prog" class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 hover:text-blue-600 dark:hover:text-blue-400 active:scale-[0.98] text-slate-700 dark:text-slate-200 font-semibold text-sm transition-all flex items-center justify-center gap-1.5 border border-transparent hover:border-blue-500/30">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
               В трек
             </button>
+          </div>
+
+          <!-- Strum & Arpeggio Pattern Selectors -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <div>
+              <label for="strum-pattern-select" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">Вид боя</label>
+              <div class="relative">
+                <select id="strum-pattern-select" aria-label="Вид боя" class="w-full appearance-none pl-3 pr-8 py-3 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"></select>
+                <svg class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+              <div id="strum-pattern-schema" class="mt-1 text-[11px] font-mono text-blue-600 dark:text-blue-400 truncate">↓</div>
+            </div>
+
+            <div>
+              <label for="arp-pattern-select" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">Вид перебора</label>
+              <div class="relative">
+                <select id="arp-pattern-select" aria-label="Вид перебора" class="w-full appearance-none pl-3 pr-8 py-3 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"></select>
+                <svg class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+              <div id="arp-pattern-schema" class="mt-1 text-[11px] font-mono text-sky-600 dark:text-sky-400 truncate">Б — 4 — 3 — 2 — 1</div>
+            </div>
           </div>
         </div>
       </div>
@@ -315,7 +374,7 @@
 
           <!-- Character Description -->
           <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 flex items-start gap-3">
-            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+            <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
@@ -338,7 +397,7 @@
         <div class="bg-white/95 dark:bg-slate-900/95 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold">
             <span class="flex items-center gap-1.5">
-              <span class="w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-emerald-500/30"></span>
+              <span class="w-3 h-3 rounded-full bg-blue-500 ring-2 ring-blue-500/30"></span>
               Тоника (R)
             </span>
             <span class="flex items-center gap-1.5">
@@ -358,7 +417,7 @@
           <!-- Toggle full neck CAGED map -->
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none shrink-0">
             <input id="toggle-all-tones" type="checkbox" class="sr-only peer" />
-            <div class="w-10 h-5 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-emerald-500"></div>
+            <div class="w-10 h-5 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-blue-500"></div>
             <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Карта всех нот на грифе</span>
           </label>
         </div>
@@ -370,7 +429,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <div>
           <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            Интерактивный гриф (15 ладов)
+            Интерактивный гриф (24 лада)
             <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">E A D G B E</span>
           </h3>
           <p id="neck-hint" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -378,7 +437,7 @@
           </p>
         </div>
         <div class="flex items-center gap-2">
-          <span id="last-played-note" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 opacity-0 transition-opacity">
+          <span id="last-played-note" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 opacity-0 transition-opacity">
             Нота: E4
           </span>
         </div>
@@ -386,8 +445,8 @@
 
       <!-- Scrollable SVG Fretboard -->
       <div class="neck-scroll overflow-x-auto pb-2">
-        <div class="min-w-[820px]">
-          <svg id="full-neck-svg" class="w-full h-auto select-none" viewBox="0 0 1120 225" aria-label="Интерактивный гриф гитары"></svg>
+        <div class="min-w-[1150px]">
+          <svg id="full-neck-svg" class="w-full h-auto select-none" viewBox="0 0 1480 225" aria-label="Интерактивный гриф гитары"></svg>
         </div>
       </div>
     </section>
@@ -405,10 +464,10 @@
         <!-- Preset Progressions -->
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="text-xs font-semibold text-slate-400 mr-1">Пресеты:</span>
-          <button data-preset="pop" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white transition-colors">Поп (C-G-Am-F)</button>
-          <button data-preset="jazz" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white transition-colors">Джаз (Dm7-G7-Cmaj7)</button>
-          <button data-preset="sad" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white transition-colors">Лирика (Am-F-C-G)</button>
-          <button data-preset="rock" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white transition-colors">Рок (Em-C-G-D)</button>
+          <button data-preset="pop" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-blue-500 hover:text-white transition-colors">Поп (C-G-Am-F)</button>
+          <button data-preset="jazz" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-blue-500 hover:text-white transition-colors">Джаз (Dm7-G7-Cmaj7)</button>
+          <button data-preset="sad" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-blue-500 hover:text-white transition-colors">Лирика (Am-F-C-G)</button>
+          <button data-preset="rock" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-blue-500 hover:text-white transition-colors">Рок (Em-C-G-D)</button>
         </div>
       </div>
 
@@ -420,8 +479,8 @@
       <!-- Progression Transport Controls -->
       <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-100 dark:border-slate-800">
         <div class="flex items-center gap-2.5">
-          <button id="btn-prog-play" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm shadow-sm shadow-emerald-500/20 transition-all flex items-center gap-2">
-            <svg id="prog-play-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <button id="btn-prog-play" class="min-w-[144px] px-4 py-2 rounded-xl bg-blue-500 hover:bg-blue-600 text-white font-semibold text-sm shadow-sm shadow-blue-500/20 transition-all flex items-center justify-center gap-2 whitespace-nowrap">
+            <svg id="prog-play-icon" class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             <span id="prog-play-text">Играть цикл</span>
           </button>
           <button id="btn-prog-clear" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-600 dark:hover:text-rose-400 text-slate-600 dark:text-slate-300 font-semibold text-sm transition-colors">
@@ -432,7 +491,7 @@
         <!-- BPM Slider -->
         <div class="flex items-center gap-3">
           <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Темп:</span>
-          <input id="bpm-slider" type="range" min="55" max="150" value="95" class="w-28 sm:w-36 accent-emerald-500 cursor-pointer" />
+          <input id="bpm-slider" type="range" min="55" max="150" value="95" class="w-28 sm:w-36 accent-blue-500 cursor-pointer" />
           <span id="bpm-value" class="text-xs font-mono font-bold text-slate-700 dark:text-slate-200 w-14">95 BPM</span>
         </div>
       </div>
@@ -461,7 +520,7 @@
     // Standard tuning MIDI notes from String 6 (Low E) to String 1 (High E)
     const STRING_TUNING_MIDI = [40, 45, 50, 55, 59, 64]; // E2, A2, D3, G3, B3, E4
     const STRING_NAMES = ['E', 'A', 'D', 'G', 'B', 'e'];
-    const FRET_COUNT = 15;
+    const FRET_COUNT = 24;
 
     // Chord quality definitions
     const CHORD_QUALITIES = [
@@ -753,16 +812,730 @@
     }
 
     /**
+     * Strumming & Arpeggio Practice Patterns
+     */
+    const STRUM_PATTERNS = [
+      {
+        id: 'single',
+        name: 'Одиночный удар',
+        schema: '↓',
+        steps: [{ beat: 0, type: 'D' }]
+      },
+      {
+        id: 'six',
+        name: 'Шестёрка (классика)',
+        schema: '↓ — ↓ ↑ — ↑ ↓ ↑',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 1, type: 'D' },
+          { beat: 1.5, type: 'U' },
+          { beat: 2.5, type: 'U' },
+          { beat: 3, type: 'D' },
+          { beat: 3.5, type: 'U' }
+        ]
+      },
+      {
+        id: 'six_mute',
+        name: 'Шестёрка с глушением',
+        schema: '↓ — ✕ ↑ — ↑ ✕ ↑',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 1, type: 'X' },
+          { beat: 1.5, type: 'U' },
+          { beat: 2.5, type: 'U' },
+          { beat: 3, type: 'X' },
+          { beat: 3.5, type: 'U' }
+        ]
+      },
+      {
+        id: 'four',
+        name: 'Четвёрка',
+        schema: '↓ ↑ ✕ ↑ — ↓ ↑ ✕ ↑',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 0.5, type: 'U' },
+          { beat: 1, type: 'X' },
+          { beat: 1.5, type: 'U' },
+          { beat: 2, type: 'D' },
+          { beat: 2.5, type: 'U' },
+          { beat: 3, type: 'X' },
+          { beat: 3.5, type: 'U' }
+        ]
+      },
+      {
+        id: 'eight',
+        name: 'Восьмёрка',
+        schema: '↓ — ↓ ↑ — ↑ ↓ — ↓ ↓ ↑',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 0.75, type: 'D' },
+          { beat: 1.25, type: 'U' },
+          { beat: 1.75, type: 'U' },
+          { beat: 2.25, type: 'D' },
+          { beat: 2.75, type: 'D' },
+          { beat: 3.25, type: 'D' },
+          { beat: 3.6, type: 'U' }
+        ]
+      },
+      {
+        id: 'rock',
+        name: 'Рок / Дворовой',
+        schema: '↓ ↓ ↑ ↓ ↑ — ↓ ↑',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 0.5, type: 'D' },
+          { beat: 1, type: 'U' },
+          { beat: 1.5, type: 'D' },
+          { beat: 2, type: 'U' },
+          { beat: 3, type: 'D' },
+          { beat: 3.5, type: 'U' }
+        ]
+      },
+      {
+        id: 'waltz',
+        name: 'Вальс (3/4)',
+        schema: 'Б — ↓ — ↓ (×2)',
+        steps: [
+          { beat: 0, type: 'B' },
+          { beat: 0.85, type: 'H' },
+          { beat: 1.7, type: 'H' },
+          { beat: 2.55, type: 'B' },
+          { beat: 3.4, type: 'H' },
+          { beat: 4.25, type: 'H' }
+        ]
+      },
+      {
+        id: 'reggae',
+        name: 'Регги / Ска',
+        schema: '✕ ↑ — ✕ ↑ — ✕ ↑ — ✕ ↑',
+        steps: [
+          { beat: 0, type: 'X' },
+          { beat: 0.5, type: 'U' },
+          { beat: 1, type: 'X' },
+          { beat: 1.5, type: 'U' },
+          { beat: 2, type: 'X' },
+          { beat: 2.5, type: 'U' },
+          { beat: 3, type: 'X' },
+          { beat: 3.5, type: 'U' }
+        ]
+      },
+      {
+        id: 'gallop',
+        name: 'Галоп / Кантри',
+        schema: 'Б ↓ ↑ — Б ↓ ↑',
+        steps: [
+          { beat: 0, type: 'B' },
+          { beat: 0.5, type: 'H' },
+          { beat: 0.75, type: 'U' },
+          { beat: 1, type: 'B' },
+          { beat: 1.5, type: 'H' },
+          { beat: 1.75, type: 'U' },
+          { beat: 2, type: 'B' },
+          { beat: 2.5, type: 'H' },
+          { beat: 2.75, type: 'U' },
+          { beat: 3, type: 'B' },
+          { beat: 3.5, type: 'H' },
+          { beat: 3.75, type: 'U' }
+        ]
+      },
+      {
+        id: 'ballad',
+        name: 'Баллада',
+        schema: '↓ — — ↓ ↑ — ↓ ↑',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 1.5, type: 'D' },
+          { beat: 2, type: 'U' },
+          { beat: 3, type: 'D' },
+          { beat: 3.5, type: 'U' }
+        ]
+      },
+      {
+        id: 'blatnoy',
+        name: 'Блатной / Шансон',
+        schema: 'Б ↓ — Б ↓ — Б ↓ ↑',
+        steps: [
+          { beat: 0, type: 'B' },
+          { beat: 0.5, type: 'H' },
+          { beat: 1, type: 'B' },
+          { beat: 1.5, type: 'H' },
+          { beat: 2, type: 'B' },
+          { beat: 2.5, type: 'H' },
+          { beat: 3, type: 'U' },
+          { beat: 3.5, type: 'H' }
+        ]
+      },
+      {
+        id: 'spanish',
+        name: 'Испанский / Фламенко',
+        schema: '↓ ↑ ↓ ↑ ✕ ↑ ↓ ↑',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 0.4, type: 'U' },
+          { beat: 0.8, type: 'D' },
+          { beat: 1.2, type: 'U' },
+          { beat: 1.6, type: 'X' },
+          { beat: 2.0, type: 'U' },
+          { beat: 2.4, type: 'D' },
+          { beat: 2.8, type: 'U' }
+        ]
+      },
+      {
+        id: 'punk',
+        name: 'Панк-рок (восьмые вниз)',
+        schema: '↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 0.4, type: 'D' },
+          { beat: 0.8, type: 'D' },
+          { beat: 1.2, type: 'D' },
+          { beat: 1.6, type: 'D' },
+          { beat: 2.0, type: 'D' },
+          { beat: 2.4, type: 'D' },
+          { beat: 2.8, type: 'D' }
+        ]
+      },
+      {
+        id: 'funk',
+        name: 'Фанк (синкопы)',
+        schema: '↓ ✕ ↑ ✕ — ↑ ✕ ↑',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 0.4, type: 'X' },
+          { beat: 0.8, type: 'U' },
+          { beat: 1.2, type: 'X' },
+          { beat: 1.8, type: 'U' },
+          { beat: 2.2, type: 'X' },
+          { beat: 2.6, type: 'U' },
+          { beat: 3.0, type: 'X' }
+        ]
+      },
+      {
+        id: 'blues_shuffle',
+        name: 'Блюзовый шаффл',
+        schema: '↓ — ↑ ↓ — ↑ ↓ — ↑ ↓ — ↑',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 0.65, type: 'U' },
+          { beat: 1.0, type: 'D' },
+          { beat: 1.65, type: 'U' },
+          { beat: 2.0, type: 'D' },
+          { beat: 2.65, type: 'U' },
+          { beat: 3.0, type: 'D' },
+          { beat: 3.65, type: 'U' }
+        ]
+      },
+      {
+        id: 'bossa_strum',
+        name: 'Босса-нова (бой)',
+        schema: 'Б — ↑ ✕ — ↑ Б ↑',
+        steps: [
+          { beat: 0, type: 'B' },
+          { beat: 0.75, type: 'U' },
+          { beat: 1.25, type: 'X' },
+          { beat: 2.0, type: 'U' },
+          { beat: 2.5, type: 'B' },
+          { beat: 3.0, type: 'U' },
+          { beat: 3.5, type: 'X' }
+        ]
+      },
+      {
+        id: 'pop_sync',
+        name: 'Поп-синкопа',
+        schema: '↓ — ↓ ↑ ✕ ↑ ↓ ↑',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 0.75, type: 'D' },
+          { beat: 1.25, type: 'U' },
+          { beat: 1.75, type: 'X' },
+          { beat: 2.25, type: 'U' },
+          { beat: 2.75, type: 'D' },
+          { beat: 3.25, type: 'U' }
+        ]
+      },
+      {
+        id: 'march',
+        name: 'Марш (2/4)',
+        schema: 'Б ↓ — Б ↓ ↑ (×2)',
+        steps: [
+          { beat: 0, type: 'B' },
+          { beat: 0.5, type: 'H' },
+          { beat: 1.0, type: 'B' },
+          { beat: 1.5, type: 'H' },
+          { beat: 1.75, type: 'U' },
+          { beat: 2.0, type: 'B' },
+          { beat: 2.5, type: 'H' },
+          { beat: 3.0, type: 'B' },
+          { beat: 3.5, type: 'H' },
+          { beat: 3.75, type: 'U' }
+        ]
+      },
+      {
+        id: 'rumba',
+        name: 'Румба',
+        schema: '↓ — ↑ ✕ ↑ ↓ ↑ ✕',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 0.75, type: 'U' },
+          { beat: 1.25, type: 'X' },
+          { beat: 1.75, type: 'U' },
+          { beat: 2.25, type: 'D' },
+          { beat: 2.75, type: 'U' },
+          { beat: 3.25, type: 'X' }
+        ]
+      },
+      {
+        id: 'calypso',
+        name: 'Калипсо / Островной',
+        schema: '↓ — ↓ ↑ — ↑ ↓ —',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 1.0, type: 'D' },
+          { beat: 1.5, type: 'U' },
+          { beat: 2.5, type: 'U' },
+          { beat: 3.0, type: 'D' }
+        ]
+      },
+      {
+        id: 'indie',
+        name: 'Инди-рок',
+        schema: '↓ ↓ — ↑ ↓ ↑ ↓ ↑',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 0.5, type: 'D' },
+          { beat: 1.25, type: 'U' },
+          { beat: 1.75, type: 'D' },
+          { beat: 2.25, type: 'U' },
+          { beat: 2.75, type: 'D' },
+          { beat: 3.25, type: 'U' }
+        ]
+      },
+      {
+        id: 'folk',
+        name: 'Фолк / Бардовский',
+        schema: 'Б ↓ ↑ — Б ↓ ↑',
+        steps: [
+          { beat: 0, type: 'B' },
+          { beat: 0.5, type: 'H' },
+          { beat: 1.0, type: 'U' },
+          { beat: 1.75, type: 'B' },
+          { beat: 2.25, type: 'H' },
+          { beat: 2.75, type: 'U' },
+          { beat: 3.25, type: 'H' }
+        ]
+      },
+      {
+        id: 'slow_rock',
+        name: 'Медленный рок (6/8)',
+        schema: '↓ — ↓ — ↓ ↑ ↓ — ↓ ↑',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 0.65, type: 'H' },
+          { beat: 1.3, type: 'H' },
+          { beat: 1.65, type: 'U' },
+          { beat: 2.0, type: 'D' },
+          { beat: 2.65, type: 'H' },
+          { beat: 3.3, type: 'H' },
+          { beat: 3.65, type: 'U' }
+        ]
+      },
+      {
+        id: 'disco',
+        name: 'Диско / Танцевальный',
+        schema: '↓ ✕ ↑ ↓ ✕ ↑ ↓ ↑',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 0.5, type: 'X' },
+          { beat: 0.85, type: 'U' },
+          { beat: 1.35, type: 'D' },
+          { beat: 1.85, type: 'X' },
+          { beat: 2.2, type: 'U' },
+          { beat: 2.7, type: 'D' },
+          { beat: 3.2, type: 'U' }
+        ]
+      },
+      {
+        id: 'grunge',
+        name: 'Гранж',
+        schema: '↓ — ↓ ✕ ↑ ↓ ↓ ↑',
+        steps: [
+          { beat: 0, type: 'D' },
+          { beat: 0.75, type: 'D' },
+          { beat: 1.25, type: 'X' },
+          { beat: 1.75, type: 'U' },
+          { beat: 2.25, type: 'D' },
+          { beat: 2.75, type: 'D' },
+          { beat: 3.25, type: 'U' }
+        ]
+      }
+    ];
+
+    const ARP_PATTERNS = [
+      {
+        id: 'sweep',
+        name: 'Прямой (все струны)',
+        schema: 'Б — 4 — 3 — 2 — 1',
+        type: 'sweep'
+      },
+      {
+        id: 'six',
+        name: 'Шестёрка',
+        schema: 'Б — 3 — 2 — 1 — 2 — 3',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.5, notes: ['3'] },
+          { beat: 1, notes: ['2'] },
+          { beat: 1.5, notes: ['1'] },
+          { beat: 2, notes: ['2'] },
+          { beat: 2.5, notes: ['3'] }
+        ]
+      },
+      {
+        id: 'eight',
+        name: 'Восьмёрка',
+        schema: 'Б — 3 — 2 — 3 — 1 — 3 — 2 — 3',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.5, notes: ['3'] },
+          { beat: 1, notes: ['2'] },
+          { beat: 1.5, notes: ['3'] },
+          { beat: 2, notes: ['1'] },
+          { beat: 2.5, notes: ['3'] },
+          { beat: 3, notes: ['2'] },
+          { beat: 3.5, notes: ['3'] }
+        ]
+      },
+      {
+        id: 'four',
+        name: 'Четвёрка (со щипком)',
+        schema: 'Б — 3 — (1+2) — 3',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.5, notes: ['3'] },
+          { beat: 1, notes: ['2', '1'] },
+          { beat: 1.5, notes: ['3'] },
+          { beat: 2, notes: ['B'] },
+          { beat: 2.5, notes: ['3'] },
+          { beat: 3, notes: ['2', '1'] },
+          { beat: 3.5, notes: ['3'] }
+        ]
+      },
+      {
+        id: 'waltz_arp',
+        name: 'Вальс (3/4)',
+        schema: 'Б — (1+2+3) — (1+2+3)',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.75, notes: ['3', '2', '1'] },
+          { beat: 1.5, notes: ['3', '2', '1'] },
+          { beat: 2.25, notes: ['B'] },
+          { beat: 3, notes: ['3', '2', '1'] },
+          { beat: 3.75, notes: ['3', '2', '1'] }
+        ]
+      },
+      {
+        id: 'reverse',
+        name: 'Обратный',
+        schema: 'Б — 1 — 2 — 3 — 2 — 1',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.5, notes: ['1'] },
+          { beat: 1, notes: ['2'] },
+          { beat: 1.5, notes: ['3'] },
+          { beat: 2, notes: ['2'] },
+          { beat: 2.5, notes: ['1'] }
+        ]
+      },
+      {
+        id: 'travis',
+        name: 'Трэвис-пикинг',
+        schema: 'Б — 3 — Б2 — 2 — Б — 1 — Б2 — 3',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.5, notes: ['3'] },
+          { beat: 1, notes: ['B2'] },
+          { beat: 1.5, notes: ['2'] },
+          { beat: 2, notes: ['B'] },
+          { beat: 2.5, notes: ['1'] },
+          { beat: 3, notes: ['B2'] },
+          { beat: 3.5, notes: ['3'] }
+        ]
+      },
+      {
+        id: 'romance',
+        name: 'Романс (триоли)',
+        schema: '(Б+1) — 2 — 3 — 1 — 2 — 3',
+        steps: [
+          { beat: 0, notes: ['B', '1'] },
+          { beat: 0.45, notes: ['2'] },
+          { beat: 0.9, notes: ['3'] },
+          { beat: 1.35, notes: ['1'] },
+          { beat: 1.8, notes: ['2'] },
+          { beat: 2.25, notes: ['3'] }
+        ]
+      },
+      {
+        id: 'cascade',
+        name: 'Каскад (вверх-вниз)',
+        schema: 'Б — 4 — 3 — 2 — 1 — 2 — 3 — 4',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.45, notes: ['4'] },
+          { beat: 0.9, notes: ['3'] },
+          { beat: 1.35, notes: ['2'] },
+          { beat: 1.8, notes: ['1'] },
+          { beat: 2.25, notes: ['2'] },
+          { beat: 2.7, notes: ['3'] },
+          { beat: 3.15, notes: ['4'] }
+        ]
+      },
+      {
+        id: 'fingerstyle',
+        name: 'Фингерстайл (щипок)',
+        schema: '(Б+2) — 3 — 1 — 3 — Б — 2 — 3 — 1',
+        steps: [
+          { beat: 0, notes: ['B', '2'] },
+          { beat: 0.5, notes: ['3'] },
+          { beat: 1, notes: ['1'] },
+          { beat: 1.5, notes: ['3'] },
+          { beat: 2, notes: ['B'] },
+          { beat: 2.5, notes: ['2'] },
+          { beat: 3, notes: ['3'] },
+          { beat: 3.5, notes: ['1'] }
+        ]
+      },
+      {
+        id: 'classic_8',
+        name: 'Классический (8)',
+        schema: 'Б — 3 — 2 — 1 — 3 — 2 — 1 — 3',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.45, notes: ['3'] },
+          { beat: 0.9, notes: ['2'] },
+          { beat: 1.35, notes: ['1'] },
+          { beat: 1.8, notes: ['3'] },
+          { beat: 2.25, notes: ['2'] },
+          { beat: 2.7, notes: ['1'] },
+          { beat: 3.15, notes: ['3'] }
+        ]
+      },
+      {
+        id: 'bossa_arp',
+        name: 'Босса-нова (перебор)',
+        schema: 'Б — (1+2+3) — Б — (1+2+3) — Б2',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.75, notes: ['3', '2', '1'] },
+          { beat: 1.5, notes: ['B'] },
+          { beat: 2.0, notes: ['3', '2', '1'] },
+          { beat: 2.75, notes: ['B2'] },
+          { beat: 3.25, notes: ['3', '2', '1'] }
+        ]
+      },
+      {
+        id: 'spanish_arp',
+        name: 'Испанский (перебор)',
+        schema: 'Б — 1 — 2 — 3 — 1 — 2 — 3 — 1',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.45, notes: ['1'] },
+          { beat: 0.9, notes: ['2'] },
+          { beat: 1.35, notes: ['3'] },
+          { beat: 1.8, notes: ['1'] },
+          { beat: 2.25, notes: ['2'] },
+          { beat: 2.7, notes: ['3'] },
+          { beat: 3.15, notes: ['1'] }
+        ]
+      },
+      {
+        id: 'blues_arp',
+        name: 'Блюзовый',
+        schema: 'Б — 3 — (1+2) — Б2 — 3 — (1+2)',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.55, notes: ['3'] },
+          { beat: 1.1, notes: ['2', '1'] },
+          { beat: 1.65, notes: ['B2'] },
+          { beat: 2.2, notes: ['3'] },
+          { beat: 2.75, notes: ['2', '1'] }
+        ]
+      },
+      {
+        id: 'wave',
+        name: 'Волна',
+        schema: 'Б — 4 — 3 — 2 — 3 — 1 — 2 — 3',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.45, notes: ['4'] },
+          { beat: 0.9, notes: ['3'] },
+          { beat: 1.35, notes: ['2'] },
+          { beat: 1.8, notes: ['3'] },
+          { beat: 2.25, notes: ['1'] },
+          { beat: 2.7, notes: ['2'] },
+          { beat: 3.15, notes: ['3'] }
+        ]
+      },
+      {
+        id: 'double_pinch',
+        name: 'Двойной щипок',
+        schema: '(Б+1) — 3 — 2 — 3 — (Б+2) — 3 — 1 — 3',
+        steps: [
+          { beat: 0, notes: ['B', '1'] },
+          { beat: 0.5, notes: ['3'] },
+          { beat: 1.0, notes: ['2'] },
+          { beat: 1.5, notes: ['3'] },
+          { beat: 2.0, notes: ['B', '2'] },
+          { beat: 2.5, notes: ['3'] },
+          { beat: 3.0, notes: ['1'] },
+          { beat: 3.5, notes: ['3'] }
+        ]
+      },
+      {
+        id: 'ballad_68',
+        name: 'Баллада (6/8)',
+        schema: 'Б — 3 — 2 — 1 — 2 — 3 — Б2 — 3 — 2 — 1',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.4, notes: ['3'] },
+          { beat: 0.8, notes: ['2'] },
+          { beat: 1.2, notes: ['1'] },
+          { beat: 1.6, notes: ['2'] },
+          { beat: 2.0, notes: ['3'] },
+          { beat: 2.4, notes: ['B2'] },
+          { beat: 2.8, notes: ['3'] },
+          { beat: 3.2, notes: ['2'] },
+          { beat: 3.6, notes: ['1'] }
+        ]
+      },
+      {
+        id: 'country_roll',
+        name: 'Кантри-ролл',
+        schema: 'Б — 3 — 1 — 2 — Б2 — 3 — 1 — 2',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.45, notes: ['3'] },
+          { beat: 0.9, notes: ['1'] },
+          { beat: 1.35, notes: ['2'] },
+          { beat: 1.8, notes: ['B2'] },
+          { beat: 2.25, notes: ['3'] },
+          { beat: 2.7, notes: ['1'] },
+          { beat: 3.15, notes: ['2'] }
+        ]
+      },
+      {
+        id: 'chanson_arp',
+        name: 'Шансон (перебор)',
+        schema: 'Б — (3+2+1) — Б2 — (3+2+1)',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.6, notes: ['3', '2', '1'] },
+          { beat: 1.2, notes: ['B2'] },
+          { beat: 1.8, notes: ['3', '2', '1'] },
+          { beat: 2.4, notes: ['B'] },
+          { beat: 3.0, notes: ['3', '2', '1'] }
+        ]
+      },
+      {
+        id: 'etude',
+        name: 'Этюд Каркасси',
+        schema: 'Б — 3 — 2 — 3 — 1 — 2 — 3 — 2',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.45, notes: ['3'] },
+          { beat: 0.9, notes: ['2'] },
+          { beat: 1.35, notes: ['3'] },
+          { beat: 1.8, notes: ['1'] },
+          { beat: 2.25, notes: ['2'] },
+          { beat: 2.7, notes: ['3'] },
+          { beat: 3.15, notes: ['2'] }
+        ]
+      },
+      {
+        id: 'harp',
+        name: 'Арфа (широкий)',
+        schema: 'Б — 4 — 2 — 3 — 1 — 3 — 2 — 4',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.45, notes: ['4'] },
+          { beat: 0.9, notes: ['2'] },
+          { beat: 1.35, notes: ['3'] },
+          { beat: 1.8, notes: ['1'] },
+          { beat: 2.25, notes: ['3'] },
+          { beat: 2.7, notes: ['2'] },
+          { beat: 3.15, notes: ['4'] }
+        ]
+      },
+      {
+        id: 'folk_alt',
+        name: 'Фолк (переменный бас)',
+        schema: 'Б — 2 — 3 — Б2 — 1 — 3 — 2 — 3',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.5, notes: ['2'] },
+          { beat: 1.0, notes: ['3'] },
+          { beat: 1.5, notes: ['B2'] },
+          { beat: 2.0, notes: ['1'] },
+          { beat: 2.5, notes: ['3'] },
+          { beat: 3.0, notes: ['2'] },
+          { beat: 3.5, notes: ['3'] }
+        ]
+      },
+      {
+        id: 'lullaby',
+        name: 'Колыбельная',
+        schema: 'Б — 3 — (1+2) — 3 — 1 — 2',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.6, notes: ['3'] },
+          { beat: 1.2, notes: ['2', '1'] },
+          { beat: 1.8, notes: ['3'] },
+          { beat: 2.4, notes: ['1'] },
+          { beat: 3.0, notes: ['2'] }
+        ]
+      },
+      {
+        id: 'tango_arp',
+        name: 'Танго',
+        schema: 'Б — (3+2) — 1 — (3+2) — Б2 — (3+2)',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.55, notes: ['3', '2'] },
+          { beat: 1.1, notes: ['1'] },
+          { beat: 1.65, notes: ['3', '2'] },
+          { beat: 2.2, notes: ['B2'] },
+          { beat: 2.75, notes: ['3', '2'] }
+        ]
+      },
+      {
+        id: 'rock_ballad',
+        name: 'Рок-баллада',
+        schema: 'Б — 4 — 3 — 1 — 2 — 3 — 4 — 3',
+        steps: [
+          { beat: 0, notes: ['B'] },
+          { beat: 0.45, notes: ['4'] },
+          { beat: 0.9, notes: ['3'] },
+          { beat: 1.35, notes: ['1'] },
+          { beat: 1.8, notes: ['2'] },
+          { beat: 2.25, notes: ['3'] },
+          { beat: 2.7, notes: ['4'] },
+          { beat: 3.15, notes: ['3'] }
+        ]
+      }
+    ];
+
+    /**
      * ============================================================================
      * 2. AUDIO ENGINE (TONE.JS GUITAR SYNTHESIS)
      * ============================================================================
      */
     const AudioEngine = {
       synth: null,
+      muteSynth: null,
       reverb: null,
       filter: null,
       toneType: 'acoustic',
       isInitialized: false,
+      patternTimers: [],
 
       async init() {
         if (this.isInitialized) {
@@ -773,8 +1546,18 @@
 
         this.reverb = new Tone.Reverb({ decay: 1.8, wet: 0.22 }).toDestination();
         this.filter = new Tone.Filter(2600, 'lowpass').connect(this.reverb);
+        this.muteSynth = new Tone.NoiseSynth({
+          noise: { type: 'pink' },
+          envelope: { attack: 0.002, decay: 0.045, sustain: 0, release: 0.02 }
+        }).connect(this.filter);
+        this.muteSynth.volume.value = -12;
         this.buildSynth();
         this.isInitialized = true;
+      },
+
+      stopPattern() {
+        this.patternTimers.forEach(t => clearTimeout(t));
+        this.patternTimers = [];
       },
 
       buildSynth() {
@@ -833,6 +1616,7 @@
       async strumFrets(frets, mode = 'strum', onStringPluck = null) {
         try {
           await this.init();
+          this.stopPattern();
           const activeStrings = [];
           frets.forEach((fret, strIdx) => {
             if (fret >= 0) {
@@ -849,11 +1633,130 @@
             this.synth.triggerAttackRelease(noteName, duration, Tone.now() + delay);
 
             if (onStringPluck) {
-              setTimeout(() => onStringPluck(item.strIdx, item.midi), delay * 1000);
+              const t = setTimeout(() => onStringPluck(item.strIdx, item.midi), delay * 1000);
+              this.patternTimers.push(t);
             }
           });
         } catch (err) {
           console.error('Strum error:', err);
+        }
+      },
+
+      async playStrumPattern(frets, patternId, bpm = 95, onStringPluck = null) {
+        try {
+          await this.init();
+          this.stopPattern();
+
+          const pattern = STRUM_PATTERNS.find(p => p.id === patternId) || STRUM_PATTERNS[0];
+          if (pattern.id === 'single') {
+            return this.strumFrets(frets, 'strum', onStringPluck);
+          }
+
+          const activeStrings = [];
+          frets.forEach((fret, strIdx) => {
+            if (fret >= 0) activeStrings.push({ strIdx, midi: STRING_TUNING_MIDI[strIdx] + fret });
+          });
+          if (activeStrings.length === 0) return;
+
+          const beatMs = (60 / bpm) * 1000;
+
+          pattern.steps.forEach(step => {
+            const timer = setTimeout(() => {
+              if (step.type === 'X') {
+                if (this.muteSynth) this.muteSynth.triggerAttackRelease('32n');
+                if (onStringPluck) {
+                  activeStrings.forEach(item => onStringPluck(item.strIdx));
+                }
+                return;
+              }
+
+              let subset = activeStrings;
+              let reverse = false;
+              let spread = 0.026;
+              let duration = '0.9s';
+
+              if (step.type === 'U') {
+                subset = activeStrings.slice(-Math.min(4, activeStrings.length));
+                reverse = true;
+                spread = 0.02;
+                duration = '0.75s';
+              } else if (step.type === 'B') {
+                subset = activeStrings.slice(0, Math.min(2, activeStrings.length));
+                spread = 0.018;
+                duration = '1.0s';
+              } else if (step.type === 'H') {
+                subset = activeStrings.slice(-Math.min(4, activeStrings.length));
+                spread = 0.022;
+                duration = '0.8s';
+              }
+
+              const ordered = reverse ? [...subset].reverse() : subset;
+              ordered.forEach((item, idx) => {
+                const noteName = this.midiToNoteName(item.midi);
+                this.synth.triggerAttackRelease(noteName, duration, Tone.now() + idx * spread);
+                if (onStringPluck) {
+                  const pt = setTimeout(() => onStringPluck(item.strIdx, item.midi), idx * spread * 1000);
+                  this.patternTimers.push(pt);
+                }
+              });
+            }, step.beat * beatMs);
+
+            this.patternTimers.push(timer);
+          });
+        } catch (err) {
+          console.error('Strum pattern error:', err);
+        }
+      },
+
+      async playArpeggioPattern(frets, patternId, bpm = 95, onStringPluck = null) {
+        try {
+          await this.init();
+          this.stopPattern();
+
+          const pattern = ARP_PATTERNS.find(p => p.id === patternId) || ARP_PATTERNS[0];
+          if (pattern.type === 'sweep') {
+            return this.strumFrets(frets, 'arpeggio', onStringPluck);
+          }
+
+          const activeStrings = [];
+          frets.forEach((fret, strIdx) => {
+            if (fret >= 0) activeStrings.push({ strIdx, midi: STRING_TUNING_MIDI[strIdx] + fret });
+          });
+          if (activeStrings.length === 0) return;
+
+          const resolveToken = (token) => {
+            if (token === 'B') return activeStrings[0];
+            if (token === 'B2') return activeStrings[1] || activeStrings[0];
+            const mapStrIdx = { '4': 2, '3': 3, '2': 4, '1': 5 };
+            const targetIdx = mapStrIdx[token];
+            const exact = activeStrings.find(s => s.strIdx === targetIdx);
+            if (exact) return exact;
+            // Fallback for voicings with muted high/mid strings (e.g. power chords)
+            if (token === '1') return activeStrings[activeStrings.length - 1];
+            if (token === '2') return activeStrings[Math.max(0, activeStrings.length - 2)];
+            if (token === '3') return activeStrings[Math.max(0, activeStrings.length - 3)];
+            return activeStrings[Math.min(1, activeStrings.length - 1)];
+          };
+
+          const beatMs = (60 / bpm) * 1000;
+
+          pattern.steps.forEach(step => {
+            const timer = setTimeout(() => {
+              const played = new Set();
+              step.notes.forEach(tok => {
+                const item = resolveToken(tok);
+                if (!item || played.has(item.strIdx)) return;
+                played.add(item.strIdx);
+                const noteName = this.midiToNoteName(item.midi);
+                this.synth.triggerAttackRelease(noteName, '1.1s', Tone.now());
+                if (onStringPluck) onStringPluck(item.strIdx, item.midi);
+              });
+            }, step.beat * beatMs);
+
+            this.patternTimers.push(timer);
+          });
+        } catch (err) {
+          console.error('Arpeggio pattern error:', err);
         }
       }
     };
@@ -872,7 +1775,9 @@
       labelMode: 'fingers', // 'fingers' | 'notes' | 'intervals'
       showAllTones: false,
       leftHanded: false,
-      // Finder mode selected frets per string (-1 = muted, 0..15 = fret)
+      strumPattern: 'six',
+      arpPattern: 'six',
+      // Finder mode selected frets per string (-1 = muted, 0..24 = fret)
       finderFrets: [-1, 3, 2, 0, 1, 0],
       // Progression Builder
       progression: [
@@ -902,8 +1807,8 @@
     }
 
     function getIntervalColor(semitoneDiff) {
-      // 0 = Root (Emerald), 3/4 = 3rd (Sky), 6/7/8 = 5th (Violet), others = Extensions (Amber)
-      if (semitoneDiff === 0) return { fill: '#10b981', ring: 'rgba(16,185,129,0.28)', badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' };
+      // 0 = Root (Blue), 3/4 = 3rd (Sky), 6/7/8 = 5th (Violet), others = Extensions (Amber)
+      if (semitoneDiff === 0) return { fill: '#3b82f6', ring: 'rgba(59,130,246,0.28)', badge: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30' };
       if (semitoneDiff === 3 || semitoneDiff === 4) return { fill: '#0ea5e9', ring: 'rgba(14,165,233,0.28)', badge: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30' };
       if (semitoneDiff === 6 || semitoneDiff === 7 || semitoneDiff === 8) return { fill: '#8b5cf6', ring: 'rgba(139,92,246,0.28)', badge: 'bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/30' };
       return { fill: '#f59e0b', ring: 'rgba(245,158,11,0.28)', badge: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30' };
@@ -988,7 +1893,7 @@
         const active = idx === state.rootIdx;
         const btn = document.createElement('button');
         btn.className = active
-          ? 'py-2 rounded-xl text-sm font-bold bg-emerald-500 text-white shadow-md shadow-emerald-500/25 scale-[1.03] transition-all'
+          ? 'py-2 rounded-xl text-sm font-bold bg-blue-500 text-white shadow-md shadow-blue-500/25 scale-[1.03] transition-all'
           : 'py-2 rounded-xl text-sm font-semibold bg-slate-100/90 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all';
         btn.textContent = note;
         btn.addEventListener('click', () => selectChord(idx, state.qualityId, true));
@@ -1066,7 +1971,7 @@
       relDefs.forEach(rel => {
         const rIdx = (state.rootIdx + rel.offset) % 12;
         const btn = document.createElement('button');
-        btn.className = 'px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all flex items-center gap-1.5 group';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-500 hover:text-white text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all flex items-center gap-1.5 group';
         btn.innerHTML = `
           <span class="font-bold">${getChordName(rIdx, rel.q)}</span>
           <span class="text-[10px] opacity-60 group-hover:opacity-90">${rel.role}</span>
@@ -1141,7 +2046,7 @@
       // Base fret indicator if > 1
       if (baseFret > 1) {
         const fx = state.leftHanded ? (leftX + gridWidth + 18) : (leftX - 24);
-        html += `<text x="${fx}" y="${topY + fretSpacing * 0.62}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#10b981">${baseFret}fr</text>`;
+        html += `<text x="${fx}" y="${topY + fretSpacing * 0.62}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#3b82f6">${baseFret}fr</text>`;
       }
 
       // Vertical strings (varying thickness)
@@ -1167,7 +2072,7 @@
           const x2 = getStringX(voicing.barre.to);
           const minX = Math.min(x1, x2);
           const width = Math.abs(x2 - x1);
-          html += `<rect x="${minX - 11}" y="${y - 11}" width="${width + 22}" height="22" rx="11" fill="${isDark ? 'rgba(16,185,129,0.22)' : 'rgba(16,185,129,0.16)'}" stroke="#10b981" stroke-width="1.5" />`;
+          html += `<rect x="${minX - 11}" y="${y - 11}" width="${width + 22}" height="22" rx="11" fill="${isDark ? 'rgba(59,130,246,0.22)' : 'rgba(59,130,246,0.16)'}" stroke="#3b82f6" stroke-width="1.5" />`;
         }
       }
 
@@ -1229,7 +2134,7 @@
     }
 
     /**
-     * Renders the Full 15-Fret Interactive Guitar Neck SVG
+     * Renders the Full 24-Fret Interactive Guitar Neck SVG
      */
     function renderFullNeckSVG() {
       const svg = document.getElementById('full-neck-svg');
@@ -1243,7 +2148,7 @@
       const topY = 26;
       const stringGap = 29;
       const neckHeight = stringGap * 5;
-      const totalWidth = 1030;
+      const totalWidth = 1480;
 
       // Realistic slightly tapering fret widths
       const fretX = [startX];
@@ -1256,7 +2161,7 @@
       }
 
       // Helper to map fret coordinate (supports left-handed mirroring)
-      const mapX = (x) => state.leftHanded ? (1120 - x) : x;
+      const mapX = (x) => state.leftHanded ? (totalWidth - x) : x;
       // High E (string 5) is at topY, Low E (string 0) is at bottom (standard guitarist perspective)
       const getStringY = (s) => topY + (5 - s) * stringGap;
 
@@ -1272,10 +2177,10 @@
       const bx2 = mapX(fretX[FRET_COUNT]);
       html += `<rect x="${Math.min(bx1, bx2)}" y="${topY - 8}" width="${Math.abs(bx2 - bx1)}" height="${neckHeight + 16}" rx="8" fill="${boardFill}" />`;
 
-      // Fret inlays (dots at 3, 5, 7, 9, 12, 15)
-      [3, 5, 7, 9, 12, 15].forEach(f => {
+      // Fret inlays (dots at 3, 5, 7, 9, 12, 15, 17, 19, 21, 24)
+      [3, 5, 7, 9, 12, 15, 17, 19, 21, 24].forEach(f => {
         const cx = mapX((fretX[f - 1] + fretX[f]) / 2);
-        if (f === 12) {
+        if (f === 12 || f === 24) {
           html += `<circle cx="${cx}" cy="${topY + stringGap * 1.5}" r="5.5" fill="${inlayFill}" />`;
           html += `<circle cx="${cx}" cy="${topY + stringGap * 3.5}" r="5.5" fill="${inlayFill}" />`;
         } else {
@@ -1291,8 +2196,8 @@
         } else {
           html += `<line x1="${x}" y1="${topY - 8}" x2="${x}" y2="${topY + neckHeight + 8}" stroke="${fretWire}" stroke-width="1.8" />`;
           const midX = mapX((fretX[f - 1] + fretX[f]) / 2);
-          const highlightNum = [3, 5, 7, 9, 12, 15].includes(f);
-          html += `<text x="${midX}" y="${topY + neckHeight + 30}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="${highlightNum ? '700' : '500'}" fill="${highlightNum ? '#10b981' : (isDark ? '#64748b' : '#94a3b8')}">${f}</text>`;
+          const highlightNum = [3, 5, 7, 9, 12, 15, 17, 19, 21, 24].includes(f);
+          html += `<text x="${midX}" y="${topY + neckHeight + 30}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="${highlightNum ? '700' : '500'}" fill="${highlightNum ? '#3b82f6' : (isDark ? '#64748b' : '#94a3b8')}">${f}</text>`;
         }
       }
 
@@ -1308,7 +2213,7 @@
         const isOpen = activeFrets[s] === 0;
         html += `
           <g class="cursor-pointer" data-neck-str="${s}" data-neck-fret="0">
-            <circle cx="${labelX}" cy="${y}" r="11.5" fill="${isOpen ? '#10b981' : (isDark ? '#1e293b' : '#f1f5f9')}" stroke="${isOpen ? '#10b981' : (isDark ? '#475569' : '#cbd5e1')}" stroke-width="1.5" />
+            <circle cx="${labelX}" cy="${y}" r="11.5" fill="${isOpen ? '#3b82f6' : (isDark ? '#1e293b' : '#f1f5f9')}" stroke="${isOpen ? '#3b82f6' : (isDark ? '#475569' : '#cbd5e1')}" stroke-width="1.5" />
             <text x="${labelX}" y="${y + 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="${isOpen ? '#ffffff' : (isMuted ? '#94a3b8' : (isDark ? '#e2e8f0' : '#334155'))}">${isMuted ? '×' : STRING_NAMES[s]}</text>
           </g>
         `;
@@ -1442,7 +2347,7 @@
         const isPlaying = idx === state.progActiveSlot;
         const card = document.createElement('div');
         card.className = isPlaying
-          ? 'relative shrink-0 min-w-[96px] px-4 py-3 rounded-xl bg-emerald-500 text-white shadow-lg shadow-emerald-500/30 scale-105 transition-all cursor-pointer group'
+          ? 'relative shrink-0 min-w-[96px] px-4 py-3 rounded-xl bg-blue-500 text-white shadow-lg shadow-blue-500/30 scale-105 transition-all cursor-pointer group'
           : 'relative shrink-0 min-w-[96px] px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200/60 dark:border-slate-700/60 transition-all cursor-pointer group';
 
         card.innerHTML = `
@@ -1525,8 +2430,8 @@
       state.progActiveSlot = -1;
       document.getElementById('prog-play-text').textContent = 'Стоп';
       document.getElementById('prog-play-icon').innerHTML = '<rect x="6" y="6" width="12" height="12" rx="2"/>';
-      document.getElementById('btn-prog-play').classList.replace('bg-emerald-500', 'bg-rose-500');
-      document.getElementById('btn-prog-play').classList.replace('hover:bg-emerald-600', 'hover:bg-rose-600');
+      document.getElementById('btn-prog-play').classList.replace('bg-blue-500', 'bg-rose-500');
+      document.getElementById('btn-prog-play').classList.replace('hover:bg-blue-600', 'hover:bg-rose-600');
 
       const stepStep = () => {
         if (!state.isProgPlaying) return;
@@ -1549,8 +2454,8 @@
       clearTimeout(state.progTimer);
       document.getElementById('prog-play-text').textContent = 'Играть цикл';
       document.getElementById('prog-play-icon').innerHTML = '<path d="M8 5v14l11-7z"/>';
-      document.getElementById('btn-prog-play').classList.replace('bg-rose-500', 'bg-emerald-500');
-      document.getElementById('btn-prog-play').classList.replace('hover:bg-rose-600', 'hover:bg-emerald-600');
+      document.getElementById('btn-prog-play').classList.replace('bg-rose-500', 'bg-blue-500');
+      document.getElementById('btn-prog-play').classList.replace('hover:bg-rose-600', 'hover:bg-blue-600');
       renderProgression();
     }
 
@@ -1575,20 +2480,32 @@
       // Left-handed Toggle
       document.getElementById('btn-lefty').addEventListener('click', (e) => {
         state.leftHanded = !state.leftHanded;
-        e.currentTarget.classList.toggle('bg-emerald-500/15', state.leftHanded);
-        e.currentTarget.classList.toggle('text-emerald-600', state.leftHanded);
-        e.currentTarget.classList.toggle('border-emerald-500/40', state.leftHanded);
+        e.currentTarget.classList.toggle('bg-blue-500/15', state.leftHanded);
+        e.currentTarget.classList.toggle('text-blue-600', state.leftHanded);
+        e.currentTarget.classList.toggle('border-blue-500/40', state.leftHanded);
         renderChordBoxSVG();
         renderFullNeckSVG();
         showToast(state.leftHanded ? 'Включён режим для левшей' : 'Включён стандартный режим');
       });
 
       // Sound Tone Selector
-      document.getElementById('tone-select').addEventListener('change', (e) => {
-        AudioEngine.setTone(e.target.value);
-        if (state.voicings[state.voicingIdx]) {
-          AudioEngine.strumFrets(state.voicings[state.voicingIdx].frets, 'strum');
-        }
+      const toneSelects = [
+        document.getElementById('tone-select'),
+        document.getElementById('tone-select-mobile')
+      ].filter(Boolean);
+
+      toneSelects.forEach(selectEl => {
+        selectEl.addEventListener('change', (e) => {
+          const val = e.target.value;
+          toneSelects.forEach(s => {
+            s.value = val;
+            if (s._syncCustomSelect) s._syncCustomSelect();
+          });
+          AudioEngine.setTone(val);
+          if (state.voicings[state.voicingIdx]) {
+            AudioEngine.strumFrets(state.voicings[state.voicingIdx].frets, 'strum');
+          }
+        });
       });
 
       // Voicing Navigation
@@ -1629,13 +2546,53 @@
       // Strum & Arpeggio Buttons
       document.getElementById('btn-strum').addEventListener('click', () => {
         const v = state.voicings[state.voicingIdx];
-        if (v) AudioEngine.strumFrets(v.frets, 'strum', (s, m) => animatePluck(s, m));
+        if (v) AudioEngine.playStrumPattern(v.frets, state.strumPattern, state.bpm, (s, m) => animatePluck(s, m));
       });
 
       document.getElementById('btn-arpeggio').addEventListener('click', () => {
         const v = state.voicings[state.voicingIdx];
-        if (v) AudioEngine.strumFrets(v.frets, 'arpeggio', (s, m) => animatePluck(s, m));
+        if (v) AudioEngine.playArpeggioPattern(v.frets, state.arpPattern, state.bpm, (s, m) => animatePluck(s, m));
       });
+
+      // Populate & Bind Strum / Arpeggio Pattern Selectors
+      const strumSelect = document.getElementById('strum-pattern-select');
+      const strumSchema = document.getElementById('strum-pattern-schema');
+      STRUM_PATTERNS.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = p.name;
+        strumSelect.appendChild(opt);
+      });
+      strumSelect.value = state.strumPattern;
+      strumSchema.textContent = (STRUM_PATTERNS.find(p => p.id === state.strumPattern) || STRUM_PATTERNS[0]).schema;
+      strumSelect.addEventListener('change', (e) => {
+        state.strumPattern = e.target.value;
+        const p = STRUM_PATTERNS.find(x => x.id === state.strumPattern);
+        if (p) strumSchema.textContent = p.schema;
+        const v = state.voicings[state.voicingIdx];
+        if (v) AudioEngine.playStrumPattern(v.frets, state.strumPattern, state.bpm, (s, m) => animatePluck(s, m));
+      });
+
+      const arpSelect = document.getElementById('arp-pattern-select');
+      const arpSchema = document.getElementById('arp-pattern-schema');
+      ARP_PATTERNS.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = p.name;
+        arpSelect.appendChild(opt);
+      });
+      arpSelect.value = state.arpPattern;
+      arpSchema.textContent = (ARP_PATTERNS.find(p => p.id === state.arpPattern) || ARP_PATTERNS[0]).schema;
+      arpSelect.addEventListener('change', (e) => {
+        state.arpPattern = e.target.value;
+        const p = ARP_PATTERNS.find(x => x.id === state.arpPattern);
+        if (p) arpSchema.textContent = p.schema;
+        const v = state.voicings[state.voicingIdx];
+        if (v) AudioEngine.playArpeggioPattern(v.frets, state.arpPattern, state.bpm, (s, m) => animatePluck(s, m));
+      });
+
+      // Apply app-styled custom dropdown menus to all <select> controls
+      initCustomSelects();
 
       // Add Current Chord to Progression
       document.getElementById('btn-add-prog').addEventListener('click', () => {
@@ -1703,6 +2660,129 @@
             AudioEngine.strumFrets(state.voicings[state.voicingIdx].frets, 'strum', (s, m) => animatePluck(s, m));
           }
         }
+      });
+    }
+
+    /**
+     * Enhances native <select> elements with custom dropdown menus matching the app design
+     */
+    function initCustomSelects() {
+      const openMenus = [];
+      const closeAllMenus = (exceptMenu = null) => {
+        openMenus.forEach(item => {
+          if (item.menu !== exceptMenu) {
+            item.menu.classList.add('hidden');
+            if (item.chevron) item.chevron.classList.remove('rotate-180');
+            item.trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      };
+
+      document.querySelectorAll('select').forEach(selectEl => {
+        const wrapper = selectEl.parentElement;
+        if (!wrapper || selectEl.dataset.customInit) return;
+        selectEl.dataset.customInit = '1';
+
+        const isHeaderSelect = selectEl.id === 'tone-select' || selectEl.id === 'tone-select-mobile';
+        const chevron = wrapper.querySelector('svg');
+        if (chevron) chevron.classList.add('transition-transform', 'duration-200');
+
+        // Create trigger button preserving exact sizing & visual styles of the original <select>
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = selectEl.className + ' text-left block truncate';
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', 'false');
+        if (selectEl.getAttribute('aria-label')) {
+          trigger.setAttribute('aria-label', selectEl.getAttribute('aria-label'));
+        }
+
+        // Create styled dropdown menu matching FretFlow cards
+        const menu = document.createElement('div');
+        menu.setAttribute('role', 'listbox');
+        menu.className = [
+          'hidden absolute z-50 dropdown-scroll dropdown-menu-anim',
+          isHeaderSelect ? 'right-0 min-w-[185px]' : 'left-0 right-0',
+          'max-h-64 overflow-y-auto p-1.5 rounded-xl',
+          'bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl',
+          'border border-slate-200/80 dark:border-slate-700/80',
+          'shadow-xl shadow-slate-900/10 dark:shadow-black/50 space-y-0.5'
+        ].join(' ');
+
+        const renderOptions = () => {
+          const selectedOpt = selectEl.options[selectEl.selectedIndex];
+          trigger.textContent = selectedOpt ? selectedOpt.textContent : '';
+          menu.innerHTML = '';
+
+          Array.from(selectEl.options).forEach(opt => {
+            const isSelected = opt.value === selectEl.value;
+            const itemBtn = document.createElement('button');
+            itemBtn.type = 'button';
+            itemBtn.setAttribute('role', 'option');
+            itemBtn.setAttribute('aria-selected', String(isSelected));
+            itemBtn.className = isSelected
+              ? 'w-full text-left px-3 py-2 rounded-lg text-xs font-bold bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-between gap-2 transition-colors cursor-pointer'
+              : 'w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between gap-2 transition-colors cursor-pointer';
+
+            itemBtn.innerHTML = `
+              <span class="truncate">${opt.textContent}</span>
+              ${isSelected ? '<svg class="w-3.5 h-3.5 shrink-0 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+            `;
+
+            itemBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (selectEl.value !== opt.value) {
+                selectEl.value = opt.value;
+                selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+              }
+              renderOptions();
+              closeAllMenus();
+            });
+
+            menu.appendChild(itemBtn);
+          });
+        };
+
+        selectEl._syncCustomSelect = renderOptions;
+        selectEl.classList.add('hidden');
+        wrapper.insertBefore(trigger, selectEl);
+        wrapper.appendChild(menu);
+        renderOptions();
+
+        openMenus.push({ menu, trigger, chevron });
+
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = menu.classList.contains('hidden');
+          closeAllMenus(willOpen ? menu : null);
+
+          if (willOpen) {
+            renderOptions();
+            // Position upward if close to bottom of viewport
+            const rect = trigger.getBoundingClientRect();
+            const spaceBelow = window.innerHeight - rect.bottom;
+            const openUp = !isHeaderSelect && spaceBelow < 240 && rect.top > spaceBelow;
+            menu.classList.toggle('bottom-full', openUp);
+            menu.classList.toggle('mb-1.5', openUp);
+            menu.classList.toggle('top-full', !openUp);
+            menu.classList.toggle('mt-1.5', !openUp);
+
+            menu.classList.remove('hidden');
+            if (chevron) chevron.classList.add('rotate-180');
+            trigger.setAttribute('aria-expanded', 'true');
+
+            // Scroll active option into view smoothly
+            const activeItem = menu.querySelector('[aria-selected="true"]');
+            if (activeItem) activeItem.scrollIntoView({ block: 'nearest' });
+          } else {
+            closeAllMenus();
+          }
+        });
+      });
+
+      document.addEventListener('click', () => closeAllMenus());
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllMenus();
       });
     }
 
