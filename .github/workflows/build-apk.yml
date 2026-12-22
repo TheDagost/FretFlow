@@ -43,7 +43,15 @@ jobs:
           npm install
           npx cap add android
           npx cap sync android
-
+      
+      - name: Генерация иконки приложения (если есть assets/icon-only.png)
+        run: |
+          if [ -f "assets/icon-only.png" ]; then
+            npx --yes @capacitor/assets generate --android \
+              --iconBackgroundColor '#0f172a' \
+              --iconBackgroundColorDark '#0f172a'
+          fi
+  
       - name: Сборка Debug APK
         run: |
           cd android
