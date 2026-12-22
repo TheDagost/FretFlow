@@ -44,12 +44,25 @@ jobs:
           npx cap add android
           npx cap sync android
       
-      - name: Генерация иконки приложения (если есть assets/icon-only.png)
+      - name: Генерация иконки приложения (адаптивная + обычная)
         run: |
+          ICON_SRC=""
           if [ -f "assets/icon-only.png" ]; then
+            ICON_SRC="assets/icon-only.png"
+          elif [ -f "assets/icon.png" ]; then
+            cp "assets/icon.png" "assets/icon-only.png"
+            ICON_SRC="assets/icon-only.png"
+          fi
+
+          if [ -n "$ICON_SRC" ]; then
+            echo "Найдена иконка: $ICON_SRC"
+            [ ! -f "assets/icon-foreground.png" ] && cp "$ICON_SRC" "assets/icon-foreground.png"
+            [ ! -f "assets/icon-background.png" ] && cp "$ICON_SRC" "assets/icon-background.png"
             npx --yes @capacitor/assets generate --android \
               --iconBackgroundColor '#0f172a' \
               --iconBackgroundColorDark '#0f172a'
+          else
+            echo "Иконка в assets/icon-only.png не найдена — используется стандартная."
           fi
   
       - name: Сборка Debug APK
